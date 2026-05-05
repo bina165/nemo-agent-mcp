@@ -1,0 +1,21 @@
+# ReAct agent backed by OpenAI instead of NVIDIA NIM. Useful as a fallback or
+# when comparing providers.
+#
+# Requires: OPENAI_API_KEY
+
+functions:
+  wikipedia_search:
+    _type: wiki_search
+    max_results: 2
+
+llms:
+  openai_llm:
+    _type: openai
+    model_name: gpt-4o-mini
+    temperature: 0.0
+
+workflow:
+  _type: react_agent
+  tool_names: [wikipedia_search]
+  llm_name: openai_llm
+  verbose: true

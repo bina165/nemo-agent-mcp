@@ -1,0 +1,24 @@
+# Hello World — Wikipedia ReAct agent.
+#
+# Run with:
+#   nat run --config_file examples/hello_world.yaml --input "List five subspecies of Aardvarks"
+#
+# Requires: NVIDIA_API_KEY (free key at https://build.nvidia.com).
+
+functions:
+  wikipedia_search:
+    _type: wiki_search
+    max_results: 2
+
+llms:
+  nim_llm:
+    _type: nim
+    model_name: nvidia/llama-3.1-nemotron-70b-instruct
+    temperature: 0.0
+
+workflow:
+  _type: react_agent
+  tool_names: [wikipedia_search]
+  llm_name: nim_llm
+  verbose: true
+  parse_agent_response_max_retries: 3

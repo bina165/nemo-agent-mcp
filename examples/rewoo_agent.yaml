@@ -1,0 +1,27 @@
+# ReWOO agent: plan-then-execute pattern. Generates a full plan up front and
+# only invokes the LLM once for synthesis at the end. Good when token cost
+# matters more than per-step adaptivity.
+
+functions:
+  wikipedia_search:
+    _type: wiki_search
+    max_results: 3
+  web_search:
+    _type: tavily_internet_search
+    max_results: 5
+
+llms:
+  planner_llm:
+    _type: nim
+    model_name: nvidia/llama-3.1-nemotron-70b-instruct
+    temperature: 0.0
+  solver_llm:
+    _type: nim
+    model_name: nvidia/llama-3.1-nemotron-70b-instruct
+    temperature: 0.2
+
+workflow:
+  _type: rewoo_agent
+  tool_names: [wikipedia_search, web_search]
+  llm_name: planner_llm
+  verbose: true

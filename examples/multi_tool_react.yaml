@@ -1,0 +1,31 @@
+# Multi-tool ReAct agent: web search + Wikipedia + datetime.
+#
+# Requires:
+#   NVIDIA_API_KEY  — for NIM
+#   TAVILY_API_KEY  — for tavily_internet_search
+
+functions:
+  wikipedia_search:
+    _type: wiki_search
+    max_results: 3
+
+  web_search:
+    _type: tavily_internet_search
+    max_results: 5
+
+  current_datetime:
+    _type: current_datetime
+
+llms:
+  nim_llm:
+    _type: nim
+    model_name: nvidia/llama-3.1-nemotron-70b-instruct
+    temperature: 0.1
+
+workflow:
+  _type: react_agent
+  tool_names: [wikipedia_search, web_search, current_datetime]
+  llm_name: nim_llm
+  verbose: true
+  max_tool_calls: 8
+  parse_agent_response_max_retries: 3

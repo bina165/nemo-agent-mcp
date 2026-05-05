@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "nemo-agent": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "--project",
+        "D:/Appload/nvidia/nemo-agent-mcp",
+        "run",
+        "nemo-agent-mcp"
+      ],
+      "env": {}
+    }
+  }
+}
